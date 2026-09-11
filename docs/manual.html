@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario - Aplicación de Costos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #3498db;
+        }
+        .toc {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #2980b9;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: Consolas, monospace;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border: 1px solid #ddd;
+        }
+        .note {
+            background-color: #f8f4e5;
+            border-left: 4px solid #f0ad4e;
+            padding: 10px;
+            margin: 15px 0;
+        }
+        .tip {
+            background-color: #e8f4f8;
+            border-left: 4px solid #5bc0de;
+            padding: 10px;
+            margin: 15px 0;
+        }
+        .warning {
+            background-color: #feecec;
+            border-left: 4px solid #d9534f;
+            padding: 10px;
+            margin: 15px 0;
+        }
+        .shortcut-key {
+            background-color: #f1f1f1;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 2px 4px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Manual de Usuario - Aplicación de Costos</h1>
+    
+    <div class="toc">
+        <h3>Tabla de Contenidos</h3>
+        <ul>
+            <li><a href="#introduccion">1. Introducción</a></li>
+            <li><a href="#inicio">2. Inicio y configuración</a></li>
+            <li><a href="#precios">3. Tabla de Precios</a>
+                <ul>
+                    <li><a href="#añadir-insumo">3.1 Añadir nuevo insumo</a></li>
+                    <li><a href="#editar-insumo">3.2 Editar insumo existente</a></li>
+                    <li><a href="#eliminar-insumo">3.3 Eliminar insumo</a></li>
+                </ul>
+            </li>
+            <li><a href="#recetas">4. Receta Estándar</a>
+                <ul>
+                    <li><a href="#crear-receta">4.1 Crear nueva receta</a></li>
+                    <li><a href="#editar-receta">4.2 Editar receta existente</a></li>
+                    <li><a href="#ingredientes">4.3 Gestionar ingredientes</a></li>
+                    <li><a href="#duplicar-receta">4.4 Duplicar receta</a></li>
+                </ul>
+            </li>
+            <li><a href="#costos">5. Costos de Producción</a>
+                <ul>
+                    <li><a href="#calcular-costos">5.1 Calcular costos</a></li>
+                    <li><a href="#precio-venta">5.2 Determinar precio de venta</a></li>
+                    <li><a href="#reportes">5.3 Generar reportes</a></li>
+                </ul>
+            </li>
+            <li><a href="#respaldo">6. Respaldo y restauración de datos</a></li>
+            <li><a href="#atajos">7. Atajos de teclado</a></li>
+            <li><a href="#solucion">8. Solución de problemas</a></li>
+        </ul>
+    </div>
+
+    <h2 id="introduccion">1. Introducción</h2>
+    <p>
+        La Aplicación de Costos le permite administrar y calcular costos de recetas de forma eficiente.
+        Este software ha sido diseñado específicamente para negocios de alimentos y bebidas, facilitando
+        el control de insumos, creación de recetas y cálculo de costos de producción.
+    </p>
+    <p>
+        Con esta herramienta podrá:
+    </p>
+    <ul>
+        <li>Mantener una base de datos actualizada de precios de insumos</li>
+        <li>Crear y modificar recetas estándar</li>
+        <li>Calcular costos precisos de producción</li>
+        <li>Determinar precios de venta sugeridos</li>
+        <li>Generar reportes de costos</li>
+        <li>Respaldar y restaurar sus datos</li>
+    </ul>
+
+    <h2 id="inicio">2. Inicio y configuración</h2>
+    <p>
+        Al iniciar la aplicación por primera vez, se creará automáticamente una base de datos vacía.
+        La interfaz está organizada en pestañas que representan las principales funciones del software:
+    </p>
+    <ul>
+        <li><strong>Tabla de Precios</strong>: Gestión de insumos y sus precios.</li>
+        <li><strong>Receta Estándar</strong>: Creación y edición de recetas.</li>
+        <li><strong>Costos de Producción</strong>: Cálculo y análisis de costos.</li>
+    </ul>
+    <p class="tip">
+        Se recomienda comenzar ingresando los insumos en la Tabla de Precios antes de crear recetas.
+    </p>
+
+    <h2 id="precios">3. Tabla de Precios</h2>
+    <p>
+        Esta pestaña permite gestionar todos los insumos y sus precios actualizados.
+    </p>
+
+    <h3 id="añadir-insumo">3.1 Añadir nuevo insumo</h3>
+    <p>
+        Para agregar un nuevo insumo:
+    </p>
+    <ol>
+        <li>Haga clic en el botón <strong>"Nuevo insumo"</strong></li>
+        <li>Complete los campos requeridos:
+            <ul>
+                <li><strong>Nombre</strong>: Nombre del insumo</li>
+                <li><strong>Categoría</strong>: Seleccione o ingrese una categoría</li>
+                <li><strong>Precio</strong>: Precio de compra</li>
+                <li><strong>Unidad</strong>: Unidad de medida (kg, litro, etc.)</li>
+                <li><strong>Proveedor</strong>: (opcional) Nombre del proveedor</li>
+            </ul>
+        </li>
+        <li>Haga clic en <strong>"Guardar"</strong> para almacenar el nuevo insumo</li>
+    </ol>
+
+    <h3 id="editar-insumo">3.2 Editar insumo existente</h3>
+    <p>
+        Para modificar un insumo:
+    </p>
+    <ol>
+        <li>Seleccione el insumo de la tabla haciendo doble clic en él</li>
+        <li>Modifique los campos necesarios</li>
+        <li>Haga clic en <strong>"Actualizar"</strong> para guardar los cambios</li>
+    </ol>
+    <p class="note">
+        También puede actualizar los precios directamente en la tabla modificando el valor y presionando Enter.
+    </p>
+
+    <h3 id="eliminar-insumo">3.3 Eliminar insumo</h3>
+    <p>
+        Para eliminar un insumo:
+    </p>
+    <ol>
+        <li>Seleccione el insumo en la tabla</li>
+        <li>Haga clic en el botón <strong>"Eliminar"</strong></li>
+        <li>Confirme la acción en el cuadro de diálogo</li>
+    </ol>
+    <p class="warning">
+        ¡Precaución! La eliminación de un insumo afectará a todas las recetas que lo utilicen.
+        Se recomienda verificar primero si el insumo está siendo utilizado en alguna receta.
+    </p>
+
+    <h2 id="recetas">4. Receta Estándar</h2>
+    <p>
+        Esta pestaña permite crear y gestionar recetas, especificando los ingredientes y sus cantidades.
+    </p>
+
+    <h3 id="crear-receta">4.1 Crear nueva receta</h3>
+    <p>
+        Para crear una nueva receta:
+    </p>
+    <ol>
+        <li>Seleccione <strong>"Nueva receta..."</strong> en el selector de recetas o presione <span class="shortcut-key">Ctrl+N</span></li>
+        <li>Complete la información básica:
+            <ul>
+                <li><strong>Nombre</strong>: Nombre de la receta</li>
+                <li><strong>Categoría</strong>: Tipo de preparación</li>
+                <li><strong>Porciones</strong>: Número de porciones que produce</li>
+                <li><strong>Tiempo de preparación</strong>: (opcional)</li>
+                <li><strong>Descripción</strong>: (opcional) Notas o instrucciones</li>
+            </ul>
+        </li>
+        <li>Haga clic en <strong>"Agregar ingrediente"</strong> para añadir los insumos necesarios</li>
+        <li>Por cada ingrediente, especifique:
+            <ul>
+                <li><strong>Insumo</strong>: Seleccione de la lista de insumos</li>
+                <li><strong>Cantidad</strong>: Cantidad requerida</li>
+                <li><strong>Unidad</strong>: Unidad de medida</li>
+            </ul>
+        </li>
+        <li>Haga clic en <strong>"Guardar receta"</strong> cuando haya terminado</li>
+    </ol>
+
+    <h3 id="editar-receta">4.2 Editar receta existente</h3>
+    <p>
+        Para modificar una receta:
+    </p>
+    <ol>
+        <li>Seleccione la receta en el menú desplegable</li>
+        <li>Modifique la información o los ingredientes según sea necesario</li>
+        <li>Haga clic en <strong>"Actualizar receta"</strong> para guardar los cambios</li>
+    </ol>
+
+    <h3 id="ingredientes">4.3 Gestionar ingredientes</h3>
+    <p>
+        Para modificar los ingredientes de una receta:
+    </p>
+    <ul>
+        <li><strong>Agregar ingrediente</strong>: Haga clic en "Agregar ingrediente" y complete la información</li>
+        <li><strong>Modificar ingrediente</strong>: Seleccione el ingrediente en la lista y modifique los valores</li>
+        <li><strong>Eliminar ingrediente</strong>: Seleccione el ingrediente y haga clic en "Eliminar ingrediente"</li>
+    </ul>
+
+    <h3 id="duplicar-receta">4.4 Duplicar receta</h3>
+    <p>
+        Para crear una nueva receta basada en una existente:
+    </p>
+    <ol>
+        <li>Seleccione la receta que desea duplicar</li>
+        <li>Haga clic en <strong>"Duplicar receta"</strong></li>
+        <li>Modifique el nombre y los detalles necesarios</li>
+        <li>Guarde la nueva receta</li>
+    </ol>
+
+    <h2 id="costos">5. Costos de Producción</h2>
+    <p>
+        Esta pestaña permite calcular y analizar los costos de producción de las recetas.
+    </p>
+
+    <h3 id="calcular-costos">5.1 Calcular costos</h3>
+    <p>
+        Para calcular el costo de una receta:
+    </p>
+    <ol>
+        <li>Seleccione la receta en el menú desplegable</li>
+        <li>Ajuste el factor de rendimiento si es necesario 
+            <ul>
+                <li>Valor 1.0: rendimiento normal (teórico)</li>
+                <li>Valores menores a 1.0: indican pérdidas o mermas</li> 
+                <li>Valores mayores a 1.0: indican mayor rendimiento del esperado</li>
+            </ul>
+        </li>
+        <li>Configure los demás parámetros de producción según sea necesario</li>
+        <li>Haga clic en <strong>"Calcular costo"</strong></li>
+        <li>Revise el desglose detallado de costos</li>
+    </ol>
+    <p>
+        El sistema calculará automáticamente:
+    </p>
+    <ul>
+        <li>Costo de ingredientes</li>
+        <li>Costo por porción (ajustado por el factor de rendimiento)</li>
+        <li>Costos de mano de obra y servicios</li>
+        <li>Costos indirectos</li>
+    </ul>
+    
+    <div class="tip">
+        <strong>Consejo sobre el rendimiento:</strong> El factor de rendimiento es fundamental para calcular costos precisos. 
+        Si normalmente obtiene menos unidades de las esperadas debido a mermas o pérdidas en la producción, 
+        use un factor menor a 1.0 (por ejemplo, 0.9 para un 10% de pérdida). Si la receta rinde más de lo esperado, 
+        use un factor mayor a 1.0 (por ejemplo, 1.2 para un 20% adicional).
+        
+        <p>El rendimiento también se aplica a nivel de cada insumo en la tabla de precios. Un rendimiento del 80% 
+        en un insumo significa que solo se aprovecha el 80% de ese ingrediente, lo que incrementará su costo efectivo
+        en un 25%. Este factor se aplica automáticamente en todos los cálculos de recetas.</p>
+    </div>
+
+    <h3 id="precio-venta">5.2 Determinar precio de venta</h3>
+    <p>
+        Para determinar el precio de venta sugerido:
+    </p>
+    <ol>
+        <li>Después de calcular el costo, ajuste el margen de ganancia deseado</li>
+        <li>El sistema calculará automáticamente el precio de venta sugerido para la receta completa</li>
+        <li>Tenga en cuenta que los costos de mano de obra y servicios se calculan para la receta completa, 
+            basándose en el tiempo total de preparación y cocción</li>
+        <li>El precio de venta se refiere a la receta completa, no por porción</li>
+    </ol>
+
+    <h3 id="reportes">5.3 Generar reportes</h3>
+    <p>
+        Para generar reportes de costos:
+    </p>
+    <ol>
+        <li>Configure los parámetros del reporte (fechas, tipos de recetas, etc.)</li>
+        <li>Haga clic en <strong>"Generar reporte"</strong></li>
+        <li>Utilice las opciones para exportar o imprimir el reporte</li>
+    </ol>
+
+    <h2 id="respaldo">6. Respaldo y restauración de datos</h2>
+    <p>
+        Es importante mantener copias de seguridad de sus datos:
+    </p>
+    <h3>Crear respaldo</h3>
+    <ol>
+        <li>Vaya a <strong>Herramientas → Respaldo de Base de Datos</strong></li>
+        <li>Seleccione la ubicación donde guardar el archivo de respaldo</li>
+        <li>Haga clic en <strong>"Guardar"</strong></li>
+    </ol>
+
+    <h3>Restaurar respaldo</h3>
+    <ol>
+        <li>Vaya a <strong>Herramientas → Restaurar Base de Datos</strong></li>
+        <li>Seleccione el archivo de respaldo</li>
+        <li>Confirme la operación</li>
+    </ol>
+    <p class="warning">
+        La restauración sobrescribirá todos los datos actuales. Asegúrese de crear un respaldo
+        antes de restaurar una copia anterior.
+    </p>
+
+    <h2 id="atajos">7. Atajos de teclado</h2>
+    <p>
+        Los siguientes atajos de teclado están disponibles para agilizar su trabajo:
+    </p>
+    <table>
+        <tr>
+            <th>Atajo</th>
+            <th>Función</th>
+        </tr>
+        <tr>
+            <td><span class="shortcut-key">Ctrl+N</span></td>
+            <td>Nueva receta</td>
+        </tr>
+        <tr>
+            <td><span class="shortcut-key">Ctrl+S</span></td>
+            <td>Guardar cambios</td>
+        </tr>
+        <tr>
+            <td><span class="shortcut-key">F5</span></td>
+            <td>Refrescar datos</td>
+        </tr>
+        <tr>
+            <td><span class="shortcut-key">Alt+F4</span></td>
+            <td>Salir de la aplicación</td>
+        </tr>
+    </table>
+
+    <h2 id="solucion">8. Solución de problemas</h2>
+    <p>
+        Si experimenta algún problema con la aplicación, intente las siguientes soluciones:
+    </p>
+    <h3>Problemas comunes</h3>
+    <ul>
+        <li>
+            <strong>La aplicación no inicia:</strong>
+            <ul>
+                <li>Verifique que tenga instaladas todas las dependencias</li>
+                <li>Revise los permisos de la carpeta donde se almacena la base de datos</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Error al guardar datos:</strong>
+            <ul>
+                <li>Verifique que tenga permisos de escritura</li>
+                <li>Asegúrese de que el disco tenga espacio suficiente</li>
+                <li>Intente crear un respaldo y restaurarlo</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Cálculos incorrectos:</strong>
+            <ul>
+                <li>Verifique que los precios de los insumos estén actualizados</li>
+                <li>Revise las unidades de medida en los ingredientes</li>
+                <li>Compruebe las cantidades especificadas</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3>Contacto de soporte</h3>
+    <p>
+        Si los problemas persisten, contacte con soporte técnico:
+    </p>
+    <ul>
+        <li>Email: <a href='mailto:info@homelab.com.co'>info@homelab.com.co</a></li>
+        <li>WhatsApp: +57 319 381 6380</li>
+    </ul>
+
+    <hr>
+    <p style="text-align: center;">
+        © 2025 HomeLab - iRecipe v1.0<br>
+        Cartagena, Colombia<br>
+        <a href='mailto:info@homelab.com.co'>info@homelab.com.co</a>
+    </p>
+</body>
+</html>

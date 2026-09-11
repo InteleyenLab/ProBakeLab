@@ -1,0 +1,8 @@
+{
+  "name": "Remix iRecipe_V2.0",
+  "description": "Imported from GitHub: ITLY12345/iRecipe_V2.0 ",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
