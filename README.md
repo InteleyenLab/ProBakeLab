@@ -1,30 +1,33 @@
-# iRecipe 2.0
+# ProBakeLab
 
-Iteración de iRecipe enfocada en explorar una experiencia moderna para descubrir y consultar recetas.
+Laboratorio avanzado para costeo y control de variables en repostería profesional.
 
-## Tecnologías
+## Público objetivo
 
-- React 18
-- Vite
-- TypeScript
-- Tailwind CSS
-- Lucide React
+Reposteros avanzados, pastelerías de producción y equipos que necesitan medir costos por porción y documentar condiciones de proceso.
 
-## Desarrollo local
+## Qué incluye
+
+- Costeo por ingredientes y gramos.
+- Ajuste por desperdicio.
+- Costo por porción.
+- Registro de temperatura y humedad.
+- Señal de riesgo de fermentación para apoyar la planificación.
+
+## Arquitectura
+
+- `src/domain/costing.ts`: funciones de costeo y condiciones de producción.
+- `src/domain/costing.test.ts`: pruebas automatizadas.
+- `src/`: núcleo TypeScript independiente de la interfaz.
+
+## Uso local
 
 ```bash
 npm install
 npm run dev
-```
-
-Comandos disponibles:
-
-```bash
 npm run build
-npm run lint
-npm run preview
 ```
 
 ## Estado
 
-Prototipo de producto. El repositorio representa una evolución frente a iRecipe V1.0; conviene documentar aquí los flujos que se consoliden.
+Laboratorio técnico para repostería avanzada. Las señales de proceso son orientativas y deben validarse con la receta, el equipo y las condiciones reales de cada obrador.
